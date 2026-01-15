@@ -1,0 +1,620 @@
+* {
+    padding: 0;
+    margin: 0;
+    font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+    box-sizing: border-box;
+
+}
+
+:root {
+    --TextColor: white;
+    --NetflixStyleButtonColor: #f22b35;
+    --NetflixStyleButtonColorHover: #e02932;
+    --Flex: flex;
+    --FlexRow: row;
+    --FlexColumn: column;
+    --FlexWrap: wrap;
+
+}
+
+body {
+    background-color: #000;
+}
+
+header {
+    height: 100vh;
+    width: 100%;
+    background-image: url("../Assets/NetflixBackgroundImage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background-color: black;
+    opacity: 0.44;
+}
+
+
+nav {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    margin: 20px auto;
+    display: var(--Flex);
+    flex-direction: var(--FlexRow);
+    flex-wrap: var(--FlexWrap);
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav>.Logo {
+    height: 45px;
+}
+
+.NavButtons * {
+    color: var(--TextColor);
+}
+
+.NavButtons {
+    display: var(--Flex);
+    align-items: center;
+    gap: 12px;
+}
+
+.BothNavButton {
+    height: 43px;
+    border-radius: 5px;
+    font-size: 19px;
+}
+
+.Language {
+    position: relative;
+    width: 280px;
+}
+
+.Language select {
+    width: 100%;
+    padding: 12px 40px 12px 42px;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--TextColor);
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.Language option {
+    color: #000;
+    background-color: #f2f5fa;
+}
+
+.LanguageIcon {
+    /* border: 2px solid white; */
+    position: absolute;
+    left: 12px;
+    top: 34%;
+    /* transform: translateY(-50%); */
+    width: 18px;
+    pointer-events: none;
+}
+
+.DropdownArrowIcon {
+    /* border: 2px solid white; */
+    position: absolute;
+    right: 12px;
+    top: 34%;
+    /* transform: translateY(-50%); */
+    width: 20px;
+    pointer-events: none;
+}
+
+.SignOut {
+    font-weight: bold;
+    margin-left: 12px;
+    width: 130px;
+    background-color: var(--NetflixStyleButtonColor);
+    border: none;
+}
+
+.SignOut:hover {
+    background-color: var(--NetflixStyleButtonColorHover);
+}
+
+@media screen and (max-width: 820px) {
+    nav {
+        flex-direction: var(--FlexColumn);
+        row-gap: 12px;
+    }
+}
+
+@media screen and (max-width: 516px) {
+    .NavButtons {
+        flex-direction: var(--FlexColumn);
+        row-gap: 12px;
+    }
+}
+
+.HeaderTextandButton {
+    row-gap: 25px;
+    display: var(--Flex);
+    flex-direction: var(--FlexColumn);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    top: 20vh;
+}
+
+.HeaderTextandButton * {
+    color: var(--TextColor);
+}
+
+.RedButton {
+    background-color: var(--NetflixStyleButtonColor);
+    border: none;
+    color: var(--TextColor);
+    border-radius: 5px;
+    font-size: 23px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 30px;
+    width: 30%;
+    cursor: pointer;
+}
+
+.RedButton:hover {
+    background-color: var(--NetflixStyleButtonColorHover);
+}
+
+.HeaderTextandButtonHeading {
+    /* border: 2px solid white; */
+    text-align: center;
+    font-weight: bolder;
+    font-size: 73px;
+    width: 50vw;
+    height: 176px;
+}
+
+.HeaderTextandButtonText {
+    font-weight: bold;
+    font-size: 23px;
+}
+
+@media screen and (max-width: 1106px) {
+    .HeaderTextandButtonHeading {
+        width: 70vw;
+    }
+}
+
+@media screen and (max-width: 1238px) {
+    .HeaderTextandButton .RedButton {
+        width: 40vw;
+    }
+}
+
+@media screen and (max-width: 923px) {
+    .HeaderTextandButton {
+        /* top: 15vh; */
+        top: 76px;
+    }
+
+    .HeaderTextandButton .RedButton {
+        width: 25%;
+        /* column-gap: 5px; */
+    }
+}
+
+@media screen and (max-width: 820px) {
+    .HeaderTextandButtonHeading {
+        font-size: 50px;
+        height: 138px;
+    }
+
+    .HeaderTextandButton {
+        top: 52px;
+    }
+}
+
+@media screen and (max-width: 784px) {
+    .HeaderTextandButtonHeading {
+        font-size: 40px;
+        height: 100px;
+    }
+
+    .HeaderTextandButton .RedButton {
+        width: 250px;
+    }
+
+    .HeaderTextandButton {
+        top: 95px;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .HeaderTextandButtonHeading {
+        font-size: 30px;
+        height: 80px;
+    }
+
+    .HeaderTextandButtonText {
+        text-align: center;
+    }
+
+    .HeaderTextandButton {
+        top: 30px;
+    }
+}
+
+/* @media screen and (min-height: 1000px) {
+    nav .NavButtons{
+row-gap: 20px;
+    }
+    .HeaderTextandButton{
+        top: 180px;
+    }
+    .HeaderTextandButtonText {
+        width: 60vw;
+        text-align: center;
+    }
+} */
+
+main,
+footer {
+    display: var(--Flex);
+    align-items: center;
+    flex-direction: var(--FlexColumn);
+}
+
+.AffordablePlan {
+    justify-content: center;
+    align-items: center;
+    display: var(--Flex);
+    flex-direction: var(--FlexRow);
+    flex-wrap: var(--FlexWrap);
+    margin: 30px 30px;
+}
+
+.AffordablePlan:hover {
+    transform: scale(1.01);
+}
+
+.AffordablePlan:hover .AffordablePlanDiv {
+    background: linear-gradient(90deg,
+            #3b1c63,
+            #2b2a72,
+            #1b2a5e);
+}
+
+@media screen and (max-width: 1078px) {
+    .AffordablePlan>.Logo {
+        position: relative;
+        right: 39%;
+        top: 20px;
+        z-index: 1;
+    }
+}
+
+.AffordablePlanDiv {
+    display: var(--Flex);
+    flex-direction: var(--FlexRow);
+    flex-wrap: var(--FlexWrap);
+    column-gap: 300px;
+    row-gap: 25px;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 30px;
+    border-radius: 18px;
+    background-color: #1C193A;
+}
+
+.AffordablePlanText {
+    color: var(--TextColor);
+
+}
+
+.AffordablePlanButton {
+    border-radius: 10px;
+    font-size: 23px;
+    font-weight: bold;
+    background-color: #414358;
+    color: var(--TextColor);
+    height: 50px;
+    width: 160px;
+    border: none;
+    cursor: pointer;
+}
+
+.TrendingMovies {
+    margin: auto;
+    color: var(--TextColor);
+    height: auto;
+    width: 95%;
+    display: var(--Flex);
+    flex-direction: var(--FlexColumn);
+    row-gap: 20px;
+}
+
+.Series {
+    padding: 0 20px;
+    display: var(--Flex);
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.Cards {
+    width: 77%;
+    overflow: hidden;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.Cards::-webkit-scrollbar {
+    display: none;
+}
+
+.Series ul {
+    height: 280px;
+    padding: 0 22px;
+    list-style: none;
+    display: var(--Flex);
+    flex-direction: var(--FlexRow);
+    justify-content: center;
+    align-items: center;
+    gap: 53px;
+    width: max-content;
+    scroll-snap-type: x mandatory;
+}
+
+.Series .Card {
+    height: 276px;
+    width: 200px;
+    position: relative;
+    scroll-snap-align: start;
+}
+
+.Series .Card:hover {
+    transform: scale(1.02);
+}
+
+.Series .Card>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+.Count {
+    position: absolute;
+    right: 161px;
+    top: 131px;
+    font-size: 120px;
+    font-weight: 900;
+    color: black;
+    -webkit-text-stroke: 4px var(--TextColor);
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.Series .Card:nth-child(10) .Count {
+    right: 90px;
+}
+
+.scrollBtn {
+    height: 170px;
+    width: 38px;
+    border-radius: 16px;
+    display: var(--Flex);
+    justify-content: center;
+    align-items: center;
+}
+
+.scrollBtn:hover {
+    background-color: #333333;
+}
+
+.scrollBtn:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.ReasonsToJoin {
+    display: var(--Flex);
+    justify-content: center;
+    width: 95vw;
+    flex-direction: var(--FlexColumn);
+    margin: 60px auto;
+    color: var(--TextColor);
+}
+
+.ReasonsToJoin>h1 {
+    margin-bottom: 22px;
+}
+
+@media screen and (max-width: 414px) {
+    .ReasonsToJoin>h1 {
+        width: 60vw;
+        align-self: center;
+    }
+}
+
+.ReasonCards {
+    padding: 2px;
+    display: var(--Flex);
+    flex-direction: var(--FlexRow);
+    flex-wrap: var(--FlexWrap);
+    justify-content: center;
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 20px;
+}
+
+.ReasonCard {
+    border-radius: 10px;
+    width: 250px;
+    height: 400px;
+    padding: 20px 15px;
+    position: relative;
+
+    background:
+        radial-gradient(circle at top left,
+            #2c3a7a 0%,
+            rgba(44, 58, 122, 0.4) 35%,
+            transparent 70%),
+        linear-gradient(180deg,
+            #1b1f3b 0%,
+            #120c1f 70%,
+            #0b0614 100%);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.ReasonCard h2,
+.AskedQuestions h1 {
+    color: #FFFFFF;
+}
+
+.ReasonCard p {
+    margin-top: 20px;
+    color: #B3B3BD;
+}
+
+.ReasonCard img {
+    transform: scale(1.5);
+    position: absolute;
+    top: 75%;
+    left: 60%;
+}
+
+.AskedQuestions {
+    display: var(--Flex);
+    justify-content: center;
+    align-items: center;
+    flex-direction: var(--FlexColumn);
+    row-gap: 12px;
+}
+
+.AskedQuestions h1 {
+    align-self: flex-start;
+}
+
+@media screen and (max-width: 414px) {
+    .AskedQuestions h1 {
+        width: 80vw;
+        align-self: center;
+    }
+}
+
+.ContainerQuestion {
+    display: var(--Flex);
+    justify-content: space-between;
+    align-items: center;
+    color: var(--TextColor);
+    background-color: #2D2D2D;
+    width: 80vw;
+    height: 80px;
+    font-size: 25px;
+    padding: 0px 16px;
+}
+
+.ContainerQuestion:hover {
+    transition: background-color 0.35s ease;
+    background-color: #414141;
+}
+
+.RestartQuestions {
+    width: 82%;
+    margin: 60px auto;
+    display: var(--Flex);
+    flex-direction: var(--FlexColumn);
+    row-gap: 60px;
+}
+
+.RestartQuestions p,
+.RestartQuestions a,
+.Links ul li a,
+.LanguageCountry p {
+    color: #B3B3AD;
+    font-size: larger;
+}
+
+.RestartQuestions .RedButton {
+    width: 30%;
+}
+
+.RestartQuestions .RedButton p {
+    color: var(--TextColor);
+    font-size: 23px;
+}
+
+@media screen and (max-width: 1068px) {
+    .RestartQuestions .RedButton {
+        width: 30vw;
+    }
+}
+
+@media screen and (max-width: 655px) {
+    .RestartQuestions .RedButton {
+        width: 40vw;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .RestartQuestions .RedButton {
+        width: 70vw;
+    }
+}
+
+.Links {
+    width: 82%;
+}
+
+.Links ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    row-gap: 15px;
+    column-gap: 10px;
+}
+
+@media screen and (max-width: 1200px) {
+    .Links ul {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 970px) {
+    .Links ul {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 595px) {
+    .Links ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+.LanguageCountry {
+    width: 82%;
+    margin: 60px auto;
+    display: var(--Flex);
+    flex-direction: var(--FlexColumn);
+    row-gap: 60px;
+}
